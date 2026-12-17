@@ -794,7 +794,7 @@ async resolve_prefixes(event){
                                   tool_input_file_data: prefix_csv
                                 });
   let lkp = {}
-  let maparr = resp.tool_output.split("\n");
+  let maparr = tool_output_text(resp).split("\n");
   maparr.forEach((a) => {
       let v=a.split('\t');
       lkp[v[0]]=v[1];
@@ -833,7 +833,7 @@ async resolve_aspath(event){
   let lkp_aspath = {}
   let lkp_bgp_prefix= {}
   let lkp_ascodes = {}
-  let maparr = resp.tool_output.split("\n");
+  let maparr = tool_output_text(resp).split("\n");
   maparr.forEach((a) => {
       let v=a.split('\t');
       if (v.length>=3) {
@@ -881,6 +881,16 @@ async resolve_aspath(event){
   
 }; // class 
 
+
+// trp_base returns the ErrorResponse object (which has no tool_output) when the
+// probe-side tool fails. Treat that as "no enrichment data" so the page still renders.
+function tool_output_text(resp) {
+  if (resp && typeof resp.tool_output === "string") {
+    return resp.tool_output;
+  }
+  console.warn("Probe tool returned no output" + (resp && resp.error_message ? ": " + resp.error_message : ""));
+  return "";
+}
 
 export function run(opts) {
   new ISPPrefixExternalMapping(opts);
