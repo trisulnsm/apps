@@ -70,6 +70,15 @@
         }
       },
       {
+        "name": "Path Analytics",
+        "description": "Shows the top used BGP AS paths and hop-by-hop route segments.",
+        "controller": "newdash",
+        "action": "index",
+        "params_json": {
+          "dash_key": "PathAnalytics8pA7xQ2m"
+        }
+      },
+      {
         "name": "Prefix Analytics Drilldown",
         "description": "Drills down into traffic metrics and active IP allocations for specific prefixes.",
         "controller": "newdash",
